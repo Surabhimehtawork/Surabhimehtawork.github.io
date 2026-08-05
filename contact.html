@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Surabhi Mehta</title>
+  <meta name="description" content="Start a project with Surabhi Mehta using the portfolio contact form.">
+  <link rel="canonical" href="https://example.com/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <div class="site-shell">
+    <header class="site-header" data-header></header>
+    <main class="page-main">
+      <section class="page-hero section">
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-title reveal">Let's bring your idea to life with clarity, character, and care.</h1>
+      </section>
+      <section class="section contact-page">
+        <div class="split-panel">
+          <div class="split-panel__content">
+            <p>Use the inquiry form for collaborations, freelance work, and creative partnerships. On this static site, the form opens a prefilled email draft in your default mail app so you can review and send it there.</p>
+            <ul class="fact-list">
+              <li>Email: surbhimehta012@gmail.com</li>
+              <li>Location: Tempe, Arizona USA</li>
+            </ul>
+          </div>
+          <div class="split-panel__content">
+            <form class="contact-form" data-contact-form novalidate>
+              <input type="hidden" name="form-name" value="Surabhi Portfolio Inquiry">
+              <input type="text" name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="submittedAt" data-submitted-at>
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required>
+                <p class="field-error" data-error-for="name"></p>
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required>
+                <p class="field-error" data-error-for="email"></p>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+                <p class="field-error" data-error-for="message"></p>
+              </div>
+              <button class="button magnetic" type="submit">Send Inquiry</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+  </div>
+  <div class="custom-cursor" data-cursor aria-hidden="true"></div>
+  <script src="site-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

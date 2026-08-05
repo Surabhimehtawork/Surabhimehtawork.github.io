@@ -1,0 +1,763 @@
+(function () {
+  const data = window.siteData;
+  const config = window.siteConfig || {};
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const sharedHeader = `
+    <a class="brand" href="index.html" aria-label="Surabhi Mehta home">
+      <span class="brand__mark">SM</span>
+      <span class="brand__text">Surabhi Mehta</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="index.html" data-nav-link>Home</a>
+      <a href="work.html" data-nav-link>Work</a>
+      <a href="about.html" data-nav-link>About</a>
+      <a href="contact.html" class="button button--small" data-nav-link>Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span></span><span></span>
+      <span class="sr-only">Toggle menu</span>
+    </button>
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav class="mobile-menu__nav" aria-label="Mobile">
+        <a href="index.html" data-nav-link>Home</a>
+        <a href="work.html" data-nav-link>Work</a>
+        <a href="about.html" data-nav-link>About</a>
+        <a href="contact.html" data-nav-link>Contact</a>
+      </nav>
+    </div>
+  `;
+
+  const sharedFooter = `
+    <div>
+      <p class="site-footer__title">${data.profile.name}</p>
+      <p>${data.profile.bioShort}</p>
+    </div>
+    <div class="site-footer__links">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="site-footer__meta">
+      <p>${data.profile.location}</p>
+      <a href="${config.socialLinks?.instagram || "#"}" target="_blank" rel="noreferrer noopener">Instagram</a>
+      <a href="${config.socialLinks?.linkedin || "#"}" target="_blank" rel="noreferrer noopener">LinkedIn</a>
+      <button class="text-link" type="button" data-back-to-top>Back to top</button>
+    </div>
+  `;
+
+  hydrateSharedShell();
+  renderPage();
+  setupInteractions();
+
+  function hydrateSharedShell() {
+    document.querySelectorAll("[data-header]").forEach((node) => {
+      if (!node.innerHTML.trim()) {
+        node.innerHTML = sharedHeader;
+      }
+    });
+
+    document.querySelectorAll("[data-footer]").forEach((node) => {
+      if (!node.innerHTML.trim()) {
+        node.innerHTML = sharedFooter;
+      }
+    });
+
+    setActiveNavLink();
+  }
+
+  function renderPage() {
+    const page = document.body.dataset.page;
+    if (page === "home") {
+      renderHomeWorkCarousel();
+      renderMarquees();
+      renderFoodStories();
+    }
+    if (page === "work") renderWorkArchive();
+    if (page === "project") renderProjectTemplate();
+    if (page === "about") renderAboutPage();
+  }
+
+  function renderHomeWorkCarousel() {
+    const track = document.querySelector("[data-home-work-track]");
+    const prev = document.querySelector("[data-home-work-prev]");
+    const next = document.querySelector("[data-home-work-next]");
+    const dots = document.querySelector("[data-home-work-dots]");
+    if (!track || !prev || !next || !dots) return;
+
+    const projects = [...data.projects].sort((a, b) => a.order - b.order);
+    let currentIndex = 0;
+
+    const getCardsPerView = () => {
+      if (window.innerWidth <= 700) return 1;
+      return 2;
+    };
+
+    const renderCards = () => {
+      track.innerHTML = projects.map((project) => `
+        <article class="work-carousel-card">
+          <a class="work-carousel-card__link" href="project.html?slug=${project.slug}">
+            <div class="work-carousel-card__media">
+              <img src="${project.coverImage}" alt="${project.title} cover image" loading="lazy">
+            </div>
+            <div class="work-carousel-card__body">
+              <div class="work-carousel-card__meta">
+                <span>${project.client}</span>
+                <span>${project.year}</span>
+                <span>${project.category}</span>
+              </div>
+              <h3>${project.title}</h3>
+              <p>${project.shortDescription}</p>
+            </div>
+          </a>
+        </article>
+      `).join("");
+    };
+
+    const renderDots = (count) => {
+      dots.innerHTML = Array.from({ length: count }, (_, index) => `
+        <button
+          class="work-carousel__dot ${index === currentIndex ? "is-active" : ""}"
+          type="button"
+          data-home-work-dot="${index}"
+          aria-label="Go to project set ${index + 1}"
+        ></button>
+      `).join("");
+    };
+
+    const updateCarousel = () => {
+      const cardsPerView = getCardsPerView();
+      const maxIndex = Math.max(0, projects.length - cardsPerView);
+      currentIndex = Math.min(currentIndex, maxIndex);
+      track.style.setProperty("--home-carousel-columns", String(cardsPerView));
+      track.style.transform = `translateX(calc((-100% - 28px) / var(--home-carousel-columns) * ${currentIndex}))`;
+      renderDots(maxIndex + 1);
+    };
+
+    prev.addEventListener("click", () => {
+      const cardsPerView = getCardsPerView();
+      const maxIndex = Math.max(0, projects.length - cardsPerView);
+      currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+      updateCarousel();
+    });
+
+    next.addEventListener("click", () => {
+      const cardsPerView = getCardsPerView();
+      const maxIndex = Math.max(0, projects.length - cardsPerView);
+      currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+      updateCarousel();
+    });
+
+    dots.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-home-work-dot]");
+      if (!button) return;
+      currentIndex = Number(button.dataset.homeWorkDot);
+      updateCarousel();
+    });
+
+    window.addEventListener("resize", updateCarousel);
+
+    renderCards();
+    updateCarousel();
+  }
+
+  function renderMarquees() {
+    document.querySelectorAll("[data-marquee='services']").forEach((node) => {
+      const items = data.services.map((service) => `<span class="marquee__item">${service.name}</span>`).join("");
+      node.innerHTML = `<div class="marquee__track">${items}${items}</div>`;
+    });
+  }
+
+  function renderFoodStories() {
+    const root = document.querySelector("[data-food-strip]");
+    if (!root) return;
+    root.innerHTML = data.foodStories.map((story) => `
+      <article class="food-card">
+        <img src="${story.image}" alt="${story.dish} food image placeholder" loading="lazy">
+        <div class="food-card__body">
+          <div class="food-card__meta">
+            <span>${story.category}</span>
+            <span>${story.date}</span>
+          </div>
+          <h3 class="project-card__title">${story.dish}</h3>
+          <p>${story.caption}</p>
+          <a class="text-link" href="${story.postUrl}" target="_blank" rel="noreferrer noopener">Open Instagram Post</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderWorkArchive() {
+    const root = document.querySelector("[data-project-archive]");
+    const filters = document.querySelector("[data-project-filters]");
+    const count = document.querySelector("[data-project-count]");
+    const loadMore = document.querySelector("[data-load-more]");
+    if (!root || !filters || !count) return;
+
+    const categories = ["All", ...new Set(data.projects.map((project) => project.category))];
+    let activeCategory = "All";
+    let visibleCount = data.projects.length;
+
+    filters.innerHTML = categories.map((category, index) => `
+      <button class="filter-chip ${index === 0 ? "is-active" : ""}" type="button" data-filter="${category}">
+        ${category}
+      </button>
+    `).join("");
+
+    const renderArchive = () => {
+      const filtered = data.projects.filter((project) => activeCategory === "All" || project.category === activeCategory);
+      count.textContent = String(filtered.length);
+      root.innerHTML = filtered.map((project, index) => `
+        <article class="archive-card" ${index >= visibleCount ? "hidden" : ""}>
+          <a href="project.html?slug=${project.slug}">
+            <img src="${project.coverImage}" alt="${project.title} project cover placeholder" loading="lazy">
+            <div class="archive-card__body">
+              <div class="archive-card__meta">
+                <span>${project.client}</span>
+                <span>${project.year}</span>
+                <span>${project.category}</span>
+              </div>
+              <h2 class="archive-card__title">${project.title}</h2>
+              <p>${project.shortDescription}</p>
+            </div>
+          </a>
+        </article>
+      `).join("");
+      if (loadMore) loadMore.hidden = filtered.length <= visibleCount;
+    };
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeCategory = button.dataset.filter;
+      visibleCount = data.projects.length;
+      filters.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("is-active", chip === button));
+      renderArchive();
+    });
+
+    loadMore?.addEventListener("click", () => {
+      visibleCount += data.projects.length;
+      renderArchive();
+    });
+
+    renderArchive();
+  }
+
+  function renderProjectTemplate() {
+    const root = document.querySelector("[data-project-template]");
+    if (!root) return;
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug") || data.projects[0].slug;
+    const project = data.projects.find((item) => item.slug === slug) || data.projects[0];
+    const index = data.projects.findIndex((item) => item.slug === project.slug);
+    const prev = data.projects[(index - 1 + data.projects.length) % data.projects.length];
+    const next = data.projects[(index + 1) % data.projects.length];
+
+    document.title = `${project.title} | Surabhi Mehta`;
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.title,
+      creator: data.profile.name,
+      dateCreated: project.year,
+      description: project.fullDescription
+    };
+    setProjectSchema(schema);
+
+    const birthdayBashMockupAssets = new Set([
+      "assets/puma-birthday-bash/Prebuzz desktop.JPG",
+      "assets/puma-birthday-bash/prebuzz mobile.JPG",
+      "assets/puma-birthday-bash/App staging.mp4"
+    ]);
+    const visualStoryAssets = project.gallery.filter((media) => {
+      const item = typeof media === "string" ? { type: "image", src: media } : media;
+      return !birthdayBashMockupAssets.has(item.src);
+    });
+    const orderedVisualStoryAssets = project.slug === "puma-birthday-bash"
+      ? visualStoryAssets.filter((media) => {
+        const item = typeof media === "string" ? { type: "image", src: media } : media;
+        return item.src === "assets/puma-birthday-bash/Social ads.MP4";
+      })
+      : visualStoryAssets;
+    const birthdayBashMockup = project.slug === "puma-birthday-bash" ? `
+      <div class="case-device-showcase" data-device-showcase>
+        <div class="device-mockup device-mockup--laptop" data-device-frame>
+          <div class="device-mockup__hardware device-mockup__hardware--laptop"></div>
+          <div class="device-mockup__viewport device-mockup__viewport--laptop" data-device-viewport>
+            <img
+              src="assets/puma-birthday-bash/Prebuzz desktop.JPG"
+              alt="Puma Birthday Bash desktop prebuzz screen"
+              loading="lazy"
+            >
+          </div>
+        </div>
+        <div class="device-mockup device-mockup--phone" data-device-frame>
+          <div class="device-mockup__hardware device-mockup__hardware--phone"></div>
+          <div class="device-mockup__viewport device-mockup__viewport--phone" data-device-viewport>
+            <img
+              src="assets/puma-birthday-bash/prebuzz mobile.JPG"
+              alt="Puma Birthday Bash mobile prebuzz screen"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    ` : "";
+
+    root.innerHTML = `
+      <section class="section case-study">
+        <div class="case-hero">
+          <div>
+            <p class="eyebrow">${project.category}</p>
+            <h1 class="page-title reveal">${project.title}</h1>
+            <h2 class="case-hero__title">The Brief</h2>
+            <p class="project-summary">${project.fullDescription}</p>
+            <p class="case-services-line">${project.services.join(" | ")}</p>
+          </div>
+          <div class="case-hero__media">
+            <img src="${project.heroImage}" alt="${project.title} hero image placeholder">
+          </div>
+        </div>
+
+        <div class="case-section case-section--visual">
+          <h2>Visual Storytelling</h2>
+          ${birthdayBashMockup}
+          <div class="case-media-board${orderedVisualStoryAssets.length === 1 ? " case-media-board--single" : ""}">
+            ${orderedVisualStoryAssets.map((media, imageIndex) => {
+              const item = typeof media === "string" ? { type: "image", src: media } : media;
+              const mediaMarkup = item.type === "video"
+                ? `<video src="${item.src}" autoplay muted loop playsinline controls preload="metadata"></video>`
+                : `<img src="${item.src}" alt="${project.title} gallery image placeholder ${imageIndex + 1}" loading="lazy">`;
+              return `
+              <figure class="case-board-item case-board-item--${(imageIndex % 8) + 1}">
+                <div class="case-board-item__media">
+                  ${mediaMarkup}
+                </div>
+              </figure>
+            `;}).join("")}
+          </div>
+        </div>
+
+        <div class="case-section">
+          <h2>The Concept</h2>
+          <div class="detail-grid">
+            <div class="detail-panel"><strong>Challenge</strong><p>${project.challenge}</p></div>
+            <div class="detail-panel"><strong>Idea</strong><p>${project.process}</p></div>
+            <div class="detail-panel"><strong>Audience</strong><p>${project.audience}</p></div>
+            <div class="detail-panel"><strong>Constraints</strong><p>${project.constraints}</p></div>
+            <div class="detail-panel"><strong>Approach</strong><ul class="case-list">${project.processSteps.map((step) => `<li>${step}</li>`).join("")}</ul></div>
+          </div>
+        </div>
+
+        <div class="case-section">
+          <h2>The Result</h2>
+          <div class="detail-panel">
+            <p>${project.outcome}</p>
+            <ul class="case-list">${project.metrics.map((metric) => `<li>${metric}</li>`).join("")}</ul>
+            <p><strong>Client feedback:</strong> ${project.testimonial}</p>
+          </div>
+        </div>
+
+        <div class="case-section">
+          <h2>Credits</h2>
+          <div class="detail-grid detail-grid--compact">
+            <div class="detail-panel"><strong>Role</strong><p>${project.role}</p></div>
+          </div>
+          <p class="case-services-line">${project.services.join(" | ")}</p>
+        </div>
+
+        <div class="case-nav">
+          <a class="button button--secondary magnetic" href="project.html?slug=${prev.slug}">Previous Project</a>
+          <a class="text-link" href="work.html">Back to all work</a>
+          <a class="button magnetic" href="project.html?slug=${next.slug}">Next Project</a>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderAboutPage() {
+    const root = document.querySelector("[data-about-page]");
+    if (!root) return;
+    root.innerHTML = `
+      <div class="about-layout">
+        <div class="about-image-stack">
+          <img src="assets/portrait-studio.png" alt="Studio portrait of Surabhi Mehta." loading="lazy">
+        </div>
+        <div class="about-card">
+          <p class="eyebrow">Biography</p>
+          <h2 class="section-title reveal">${data.profile.name}</h2>
+          <p>${data.profile.bioShort}</p>
+          <p>${data.profile.bioLong}</p>
+          <div class="detail-grid">
+            <div class="detail-panel"><strong>Philosophy</strong><p>${data.profile.philosophy}</p></div>
+            <div class="detail-panel"><strong>Experience</strong><p>${data.profile.yearsExperience} years across identity, packaging, social, and web.</p></div>
+            <div class="detail-panel"><strong>Tools</strong><p>${data.profile.tools.join(", ")}</p></div>
+            <div class="detail-panel"><strong>Selected clients</strong><p>${data.profile.selectedClients.join(", ")}</p></div>
+            <div class="detail-panel"><strong>Education</strong><p>${data.profile.education}</p></div>
+            <div class="detail-panel"><strong>Personal interests</strong><p>Food styling, travel rituals, tactile packaging, quiet hospitality, and image research.</p></div>
+          </div>
+          <div class="section-actions">
+            <a class="button magnetic" href="${data.profile.resumeUrl}" download="Surabhi-Mehta-Visual-Designer-Resume.pdf">${data.profile.resumeLabel}</a>
+            <a class="button button--secondary magnetic" href="${data.profile.resumeUrl}" target="_blank" rel="noreferrer noopener">${data.profile.viewResumeLabel}</a>
+            <a class="button button--secondary magnetic" href="contact.html">Let's Work Together</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setupInteractions() {
+    setupMenu();
+    setupHeader();
+    setupBackToTop();
+    setupReveal();
+    setupParallax();
+    setupShowcaseMotion();
+    setupAccordion();
+    setupCursor();
+    setupPageTransitions();
+    setupMagneticButtons();
+    setupForm();
+    setupDeviceMockups();
+    setupBirthdayBashConfetti();
+  }
+
+  function setupBirthdayBashConfetti() {
+    const page = document.body.dataset.page;
+    const slug = new URLSearchParams(window.location.search).get("slug");
+    if (page !== "project" || slug !== "puma-birthday-bash" || prefersReducedMotion) return;
+    const hero = document.querySelector(".case-hero");
+    if (!hero) return;
+
+    const layer = document.createElement("div");
+    layer.className = "birthday-confetti";
+    layer.setAttribute("aria-hidden", "true");
+
+    const colors = ["#f15a24", "#ffcf33", "#8f46ff", "#111111", "#ffffff"];
+    const pieces = 34;
+    const dropDistance = hero.offsetHeight + 140;
+
+    for (let index = 0; index < pieces; index += 1) {
+      const piece = document.createElement("span");
+      const width = 10 + Math.random() * 18;
+      const height = width * (0.5 + Math.random() * 0.45);
+      piece.className = "birthday-confetti__piece";
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.top = `${-8 - Math.random() * 18}%`;
+      piece.style.width = `${width}px`;
+      piece.style.height = `${height}px`;
+      piece.style.background = colors[index % colors.length];
+      piece.style.animationDelay = `${Math.random() * 240}ms`;
+      piece.style.animationDuration = `${2800 + Math.random() * 1300}ms`;
+      piece.style.setProperty("--confetti-drift", `${-60 + Math.random() * 120}px`);
+      piece.style.setProperty("--confetti-rotate", `${220 + Math.random() * 420}deg`);
+      piece.style.setProperty("--confetti-tilt", `${-18 + Math.random() * 36}deg`);
+      piece.style.setProperty("--confetti-drop", `${dropDistance}px`);
+      layer.appendChild(piece);
+    }
+
+    hero.appendChild(layer);
+    window.setTimeout(() => layer.remove(), 4800);
+  }
+
+  function setupDeviceMockups() {
+    const showcase = document.querySelector("[data-device-showcase]");
+    if (!showcase) return;
+    const viewports = Array.from(showcase.querySelectorAll("[data-device-viewport]"));
+    if (viewports.length < 2) return;
+
+    let syncing = false;
+
+    const syncScroll = (source) => {
+      const maxSource = Math.max(1, source.scrollHeight - source.clientHeight);
+      const progress = source.scrollTop / maxSource;
+      viewports.forEach((viewport) => {
+        if (viewport === source) return;
+        const maxTarget = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+        viewport.scrollTop = maxTarget * progress;
+      });
+    };
+
+    viewports.forEach((viewport) => {
+      viewport.addEventListener("scroll", () => {
+        if (syncing) return;
+        syncing = true;
+        syncScroll(viewport);
+        syncing = false;
+      }, { passive: true });
+    });
+  }
+
+  function setupMenu() {
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const menu = document.querySelector("[data-mobile-menu]");
+    if (!toggle || !menu) return;
+    const closeMenu = () => {
+      toggle.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+      menu.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+    };
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      menu.hidden = isOpen;
+      menu.classList.toggle("is-open", !isOpen);
+      document.body.classList.toggle("menu-open", !isOpen);
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        closeMenu();
+      }
+    });
+  }
+
+  function setupHeader() {
+    const header = document.querySelector("[data-header]");
+    if (!header) return;
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function setupBackToTop() {
+    document.querySelectorAll("[data-back-to-top]").forEach((button) => {
+      button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
+    });
+  }
+
+  function setupReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length || prefersReducedMotion) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((item) => observer.observe(item));
+  }
+
+  function setupParallax() {
+    if (prefersReducedMotion) return;
+    const items = document.querySelectorAll("[data-parallax]");
+    if (!items.length) return;
+    const update = () => {
+      const viewportMid = window.innerHeight / 2;
+      items.forEach((item) => {
+        const factor = Number(item.dataset.parallax || 0.1);
+        const rect = item.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - viewportMid) * factor * -0.12;
+        item.style.transform = `${item.className.includes("hero-card--one") ? "rotate(-5deg)" : item.className.includes("hero-card--two") ? "rotate(5deg)" : "rotate(3deg)"} translateY(${offset}px)`;
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
+  function setupShowcaseMotion() {
+    if (prefersReducedMotion) return;
+    const rows = document.querySelectorAll("[data-showcase-row]");
+    if (!rows.length) return;
+    const update = () => {
+      rows.forEach((row, index) => {
+        const direction = Number(row.dataset.direction || 1);
+        const offset = (window.scrollY * 0.18 + index * 30) * direction;
+        row.style.transform = `translate3d(${offset}px, 0, 0)`;
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
+  function setupAccordion() {
+    document.querySelectorAll(".accordion-item").forEach((item, index) => {
+      const trigger = item.querySelector(".accordion-trigger");
+      const panel = item.querySelector(".accordion-panel");
+      if (!trigger || !panel) return;
+      if (index === 0) panel.style.maxHeight = `${panel.scrollHeight}px`;
+      trigger.addEventListener("click", () => {
+        const isOpen = trigger.getAttribute("aria-expanded") === "true";
+        trigger.setAttribute("aria-expanded", String(!isOpen));
+        panel.hidden = isOpen;
+        panel.style.maxHeight = isOpen ? "0px" : `${panel.scrollHeight}px`;
+        const icon = trigger.querySelector(".accordion-icon");
+        if (icon) icon.textContent = isOpen ? "+" : "-";
+      });
+    });
+  }
+
+  function setupCursor() {
+    const cursor = document.querySelector("[data-cursor]");
+    if (!cursor || prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) {
+      cursor?.remove();
+      return;
+    }
+    window.addEventListener("mousemove", (event) => {
+      cursor.classList.add("is-visible");
+      cursor.style.left = `${event.clientX}px`;
+      cursor.style.top = `${event.clientY}px`;
+    });
+  }
+
+  function setupPageTransitions() {
+    document.querySelectorAll("[data-nav-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("http") || href.startsWith("#") || prefersReducedMotion) return;
+        event.preventDefault();
+        document.body.classList.add("page-transition");
+        window.setTimeout(() => { window.location.href = href; }, 180);
+      });
+    });
+  }
+
+  function setupMagneticButtons() {
+    if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+    document.querySelectorAll(".magnetic").forEach((button) => {
+      button.addEventListener("mousemove", (event) => {
+        const rect = button.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 10;
+        button.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      button.addEventListener("mouseleave", () => {
+        button.style.transform = "";
+      });
+    });
+  }
+
+  function setupForm() {
+    const form = document.querySelector("[data-contact-form]");
+    if (!form) return;
+    const status = form.querySelector("[data-form-status]");
+    const submittedAt = form.querySelector("[data-submitted-at]");
+    if (submittedAt) submittedAt.value = String(Date.now());
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearErrors(form);
+      const formData = new FormData(form);
+      const errors = validateForm(formData);
+      if (Object.keys(errors).length) {
+        Object.entries(errors).forEach(([field, message]) => {
+          const errorNode = form.querySelector(`[data-error-for='${field}']`);
+          if (errorNode) errorNode.textContent = message;
+        });
+        status.textContent = "Please review the highlighted fields and try again.";
+        status.classList.remove("is-success");
+        return;
+      }
+
+      if (formData.get("company")) return;
+      const startedAt = Number(formData.get("submittedAt") || Date.now());
+      if (Date.now() - startedAt < 1500) {
+        status.textContent = "Please take a moment before submitting.";
+        status.classList.remove("is-success");
+        return;
+      }
+
+      try {
+        const recipient = String(
+          config.contactEmail || data.profile.email || form.getAttribute("data-contact-email") || ""
+        ).trim();
+        if (!recipient) throw new Error("Missing contact email");
+
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        );
+        window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${subject}&body=${body}`;
+
+        form.reset();
+        if (submittedAt) submittedAt.value = String(Date.now());
+        status.textContent = "Your email draft is ready to send in your mail app.";
+        status.classList.add("is-success");
+      } catch (error) {
+        status.textContent = "The email draft could not be opened right now. You can still reach out directly at the address listed on this page.";
+        status.classList.remove("is-success");
+      }
+    });
+  }
+
+  function validateForm(formData) {
+    const errors = {};
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    if (!name) errors.name = "Please enter your name.";
+    if (!email) errors.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email address.";
+    if (!message) errors.message = "Please share a few details about your project.";
+    else if (message.length < 20) errors.message = "A little more context helps. Please write at least 20 characters.";
+    return errors;
+  }
+
+  function clearErrors(form) {
+    form.querySelectorAll(".field-error").forEach((node) => { node.textContent = ""; });
+  }
+
+  function setActiveNavLink() {
+    const currentPage = document.body.dataset.page;
+    const pageToHref = {
+      home: "index.html",
+      work: "work.html",
+      project: "work.html",
+      about: "about.html",
+      contact: "contact.html"
+    };
+    const activeHref = pageToHref[currentPage];
+    document.querySelectorAll("[data-nav-link]").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (href === activeHref) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function setProjectSchema(schema) {
+    const existing = document.querySelector("[data-project-schema]");
+    if (existing) existing.remove();
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.dataset.projectSchema = "true";
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+  }
+
+  function projectCardTemplate(project) {
+    return `
+      <article class="project-card">
+        <a href="project.html?slug=${project.slug}">
+          <img src="${project.coverImage}" alt="${project.title} project cover placeholder" loading="lazy">
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span>${project.client}</span>
+              <span>${project.category}</span>
+            </div>
+            <h3 class="project-card__title">${project.title}</h3>
+            <p>${project.shortDescription}</p>
+            <span class="text-link">View Project</span>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+})();

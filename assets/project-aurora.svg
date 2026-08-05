@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" rx="40" fill="#efe2d0"/>
+  <rect x="120" y="150" width="470" height="590" rx="240" fill="#d7b58d"/>
+  <rect x="420" y="340" width="280" height="360" rx="32" fill="#f8f2ea"/>
+  <circle cx="685" cy="230" r="92" fill="#9b6d40"/>
+  <text x="120" y="900" fill="#201915" font-size="72" font-family="Georgia, serif">Aurora House</text>
+  <text x="122" y="960" fill="#6f6358" font-size="30" font-family="Arial, sans-serif">identity / hospitality / editorial warmth</text>
+</svg>

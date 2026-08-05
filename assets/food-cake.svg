@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+  <rect width="900" height="900" rx="40" fill="#f6ede0"/>
+  <circle cx="450" cy="420" r="240" fill="#fff9f2"/>
+  <circle cx="450" cy="420" r="180" fill="#ddb7bf"/>
+  <circle cx="380" cy="330" r="28" fill="#8e2646"/>
+  <circle cx="520" cy="520" r="28" fill="#8e2646"/>
+  <circle cx="500" cy="350" r="20" fill="#8e2646"/>
+  <text x="130" y="790" fill="#201915" font-size="64" font-family="Georgia, serif">Cardamom Berry Cake</text>
+</svg>

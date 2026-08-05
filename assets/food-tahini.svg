@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" rx="40" fill="#f8f0e5"/>
+  <circle cx="450" cy="470" r="260" fill="#fdf8f2"/>
+  <circle cx="450" cy="470" r="200" fill="#d2ab78"/>
+  <circle cx="450" cy="470" r="140" fill="#f1ddb7"/>
+  <text x="150" y="960" fill="#201915" font-size="64" font-family="Georgia, serif">Tahini Citrus Toast</text>
+</svg>

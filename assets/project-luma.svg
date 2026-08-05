@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" rx="40" fill="#f6ede1"/>
+  <rect x="100" y="180" width="700" height="300" rx="28" fill="#c9a47a"/>
+  <rect x="160" y="540" width="240" height="340" rx="120" fill="#fbf7f0"/>
+  <rect x="470" y="500" width="230" height="300" rx="26" fill="#aa8057"/>
+  <text x="100" y="950" fill="#201915" font-size="72" font-family="Georgia, serif">Luma Wellness</text>
+  <text x="102" y="1008" fill="#6f6358" font-size="30" font-family="Arial, sans-serif">campaign toolkit / social rhythm / warm minimalism</text>
+</svg>

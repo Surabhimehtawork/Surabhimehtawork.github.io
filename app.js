@@ -83,10 +83,13 @@
     const prev = document.querySelector("[data-home-work-prev]");
     const next = document.querySelector("[data-home-work-next]");
     const dots = document.querySelector("[data-home-work-dots]");
-    if (!track || !prev || !next || !dots) return;
+    const viewport = track?.closest(".work-carousel__viewport");
+    if (!track || !prev || !next || !dots || !viewport) return;
 
     const projects = [...data.projects].sort((a, b) => a.order - b.order);
     let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     const getCardsPerView = () => {
       if (window.innerWidth <= 700) return 1;
@@ -154,6 +157,30 @@
       currentIndex = Number(button.dataset.homeWorkDot);
       updateCarousel();
     });
+
+    viewport.addEventListener("touchstart", (event) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", (event) => {
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+      if (deltaX < 0) {
+        next.click();
+        return;
+      }
+
+      prev.click();
+    }, { passive: true });
 
     window.addEventListener("resize", updateCarousel);
 

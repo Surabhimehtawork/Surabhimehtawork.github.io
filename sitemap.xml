@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/work.html</loc></url>
-  <url><loc>https://example.com/about.html</loc></url>
-  <url><loc>https://example.com/contact.html</loc></url>
-  <url><loc>https://example.com/project.html?slug=aurora-house</loc></url>
-  <url><loc>https://example.com/project.html?slug=luma-wellness</loc></url>
-  <url><loc>https://example.com/project.html?slug=saffron-shelf</loc></url>
-  <url><loc>https://example.com/project.html?slug=cascade-editorial</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/work.html</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/about.html</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/contact.html</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/project.html?slug=aurora-house</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/project.html?slug=luma-wellness</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/project.html?slug=saffron-shelf</loc></url>
+  <url><loc>https://surabhimehtawork.github.io/project.html?slug=cascade-editorial</loc></url>
 </urlset>

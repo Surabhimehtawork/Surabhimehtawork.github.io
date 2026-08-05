@@ -1,5 +1,5 @@
 window.siteConfig = {
-  siteUrl: "https://example.com",
+  siteUrl: "https://surabhimehtawork.github.io",
   formEndpoint: "",
   socialLinks: {
     instagram: "https://www.instagram.com/stay_fed_/",

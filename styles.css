@@ -210,21 +210,21 @@ button {
 @keyframes confettiPaperFall {
   0% {
     opacity: 0;
-    transform: translate3d(0, -30px, 0) rotate(0deg) rotateX(0deg) skewX(0deg);
+    transform: translate3d(0, -30px, 0) rotate(0deg) scale(0.92);
   }
   10% {
     opacity: 0.95;
   }
   35% {
-    transform: translate3d(calc(var(--confetti-drift, 0px) * 0.35), calc(var(--confetti-drop, 500px) * 0.34), 0) rotate(calc(var(--confetti-rotate, 360deg) * 0.35)) rotateX(75deg) skewX(var(--confetti-tilt, 0deg));
+    transform: translate3d(calc(var(--confetti-drift, 0px) * 0.35), calc(var(--confetti-drop, 500px) * 0.34), 0) rotate(calc(var(--confetti-rotate, 360deg) * 0.35)) scale(1);
   }
   68% {
     opacity: 0.9;
-    transform: translate3d(calc(var(--confetti-drift, 0px) * 0.8), calc(var(--confetti-drop, 500px) * 0.74), 0) rotate(calc(var(--confetti-rotate, 360deg) * 0.78)) rotateX(155deg) skewX(calc(var(--confetti-tilt, 0deg) * -0.7));
+    transform: translate3d(calc(var(--confetti-drift, 0px) * 0.8), calc(var(--confetti-drop, 500px) * 0.74), 0) rotate(calc(var(--confetti-rotate, 360deg) * 0.78)) scale(0.98);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--confetti-drift, 0px), var(--confetti-drop, 500px), 0) rotate(var(--confetti-rotate, 360deg)) rotateX(240deg) skewX(var(--confetti-tilt, 0deg));
+    transform: translate3d(var(--confetti-drift, 0px), var(--confetti-drop, 500px), 0) rotate(var(--confetti-rotate, 360deg)) scale(0.94);
   }
 }
 

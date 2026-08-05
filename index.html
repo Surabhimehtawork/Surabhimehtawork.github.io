@@ -551,6 +551,11 @@
       transform: translate3d(0, 0, 0);
     }
 
+    .strip.is-js-marquee {
+      animation: none;
+      transform: none;
+    }
+
     .strip-outer:hover .strip {
       animation-play-state: paused;
     }
@@ -1650,6 +1655,61 @@
       </button>
     `).join("");
     track.innerHTML = buildTiles() + buildTiles();
+
+    const stripOuter = track.closest(".strip-outer");
+    if (stripOuter) {
+      track.classList.add("is-js-marquee");
+
+      let stripOffset = 0;
+      let stripFrame = null;
+      let lastTimestamp = 0;
+      let isStripPaused = false;
+
+      const getLoopWidth = () => track.scrollWidth / 2;
+
+      const stepStrip = (timestamp) => {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const delta = timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+
+        if (!isStripPaused) {
+          stripOffset += delta * 0.035;
+          const loopWidth = getLoopWidth();
+          if (loopWidth > 0 && stripOffset >= loopWidth) {
+            stripOffset -= loopWidth;
+          }
+          stripOuter.scrollLeft = stripOffset;
+        }
+
+        stripFrame = window.requestAnimationFrame(stepStrip);
+      };
+
+      const pauseStrip = () => {
+        isStripPaused = true;
+      };
+
+      const resumeStrip = () => {
+        stripOffset = stripOuter.scrollLeft;
+        lastTimestamp = 0;
+        isStripPaused = false;
+      };
+
+      stripOuter.addEventListener("pointerdown", pauseStrip);
+      stripOuter.addEventListener("pointerup", resumeStrip);
+      stripOuter.addEventListener("pointercancel", resumeStrip);
+      stripOuter.addEventListener("mouseenter", pauseStrip);
+      stripOuter.addEventListener("mouseleave", resumeStrip);
+      stripOuter.addEventListener("focusin", pauseStrip);
+      stripOuter.addEventListener("focusout", resumeStrip);
+      window.addEventListener("resize", () => {
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+          stripOffset = stripOuter.scrollLeft % loopWidth;
+        }
+      });
+
+      stripFrame = window.requestAnimationFrame(stepStrip);
+    }
 
     const mediaModal = document.querySelector("[data-media-modal]");
     const mediaContainer = document.querySelector("[data-media-container]");

@@ -39,9 +39,26 @@
       <a href="contact.html">Contact</a>
     </div>
     <div class="site-footer__meta">
-      <p>${data.profile.location}</p>
-      <a href="${config.socialLinks?.instagram || "#"}" target="_blank" rel="noreferrer noopener">Instagram</a>
-      <a href="${config.socialLinks?.linkedin || "#"}" target="_blank" rel="noreferrer noopener">LinkedIn</a>
+      <p class="site-footer__location">
+        <span class="site-footer__location-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M12 2.5a6.75 6.75 0 0 0-6.75 6.75c0 4.95 5.32 10.55 6.14 11.39a.88.88 0 0 0 1.22 0c.82-.84 6.14-6.44 6.14-11.39A6.75 6.75 0 0 0 12 2.5Zm0 9.5a2.75 2.75 0 1 1 2.75-2.75A2.75 2.75 0 0 1 12 12Z"/>
+          </svg>
+        </span>
+        <span>${data.profile.location}</span>
+      </p>
+      <div class="site-footer__socials" aria-label="Social links">
+        <a class="site-footer__social-link" href="${config.socialLinks?.instagram || "#"}" target="_blank" rel="noreferrer noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.88 1.75a1.12 1.12 0 1 1 0 2.25 1.12 1.12 0 0 1 0-2.25ZM12 6.75A5.25 5.25 0 1 1 6.75 12 5.26 5.26 0 0 1 12 6.75Zm0 1.5A3.75 3.75 0 1 0 15.75 12 3.75 3.75 0 0 0 12 8.25Z"/>
+          </svg>
+        </a>
+        <a class="site-footer__social-link" href="${config.socialLinks?.linkedin || "#"}" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6.94 8.5H3.56V20h3.38V8.5Zm.22-3.55A1.96 1.96 0 1 0 5.2 6.9a1.95 1.95 0 0 0 1.96-1.95ZM20.44 13.02c0-3.45-1.84-5.05-4.3-5.05a3.72 3.72 0 0 0-3.37 1.86V8.5H9.39c.04.88 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.68.12-.92a2.22 2.22 0 0 1 2.08-1.48c1.46 0 2.04 1.11 2.04 2.73V20h3.38Z"/>
+          </svg>
+        </a>
+      </div>
       <button class="text-link" type="button" data-back-to-top>Back to top</button>
     </div>
   `;

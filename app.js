@@ -2,6 +2,11 @@
   const data = window.siteData;
   const config = window.siteConfig || {};
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const escapeAttribute = (value) => String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("\"", "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 
   const sharedHeader = `
     <a class="brand" href="index.html" aria-label="Surabhi Mehta home">
@@ -311,19 +316,12 @@
 
     const birthdayBashMockupAssets = new Set([
       "assets/puma-birthday-bash/Prebuzz desktop.JPG",
-      "assets/puma-birthday-bash/prebuzz mobile.JPG",
-      "assets/puma-birthday-bash/App staging.mp4"
+      "assets/puma-birthday-bash/prebuzz mobile.JPG"
     ]);
     const visualStoryAssets = project.gallery.filter((media) => {
       const item = typeof media === "string" ? { type: "image", src: media } : media;
       return !birthdayBashMockupAssets.has(item.src);
     });
-    const orderedVisualStoryAssets = project.slug === "puma-birthday-bash"
-      ? visualStoryAssets.filter((media) => {
-        const item = typeof media === "string" ? { type: "image", src: media } : media;
-        return item.src === "assets/puma-birthday-bash/Social ads.MP4";
-      })
-      : visualStoryAssets;
     const birthdayBashMockup = project.slug === "puma-birthday-bash" ? `
       <div class="case-device-showcase" data-device-showcase>
         <div class="device-mockup device-mockup--laptop" data-device-frame>
@@ -349,6 +347,61 @@
       </div>
     ` : "";
 
+    const renderCaseMediaItem = (media, mediaIndex, isSectioned = false) => {
+      const item = typeof media === "string" ? { type: "image", src: media } : media;
+      const alt = item.alt || `${project.title} gallery image ${mediaIndex + 1}`;
+      const layoutClass = item.layout ? ` case-board-item--layout-${item.layout}` : "";
+      const fitClass = item.fit ? ` case-board-item--fit-${item.fit}` : "";
+      const positionClass = isSectioned ? " case-media-group__item" : ` case-board-item--${(mediaIndex % 8) + 1}`;
+      const mediaMarkup = item.type === "video"
+        ? `<video src="${escapeAttribute(item.src)}"${prefersReducedMotion ? "" : " autoplay"} muted loop playsinline controls preload="metadata" aria-label="${escapeAttribute(alt)}"></video>`
+        : `<button class="case-media-preview-trigger" type="button" data-case-media-preview data-preview-src="${escapeAttribute(item.src)}" data-preview-alt="${escapeAttribute(alt)}" aria-label="Open full size image: ${escapeAttribute(alt)}">
+            <img src="${escapeAttribute(item.src)}" alt="${escapeAttribute(alt)}" loading="lazy">
+          </button>`;
+
+      return `
+        <figure class="case-board-item${positionClass}${layoutClass}${fitClass}">
+          <div class="case-board-item__media">
+            ${mediaMarkup}
+          </div>
+        </figure>
+      `;
+    };
+
+    const birthdayBashMediaSections = [
+      { key: "banners", title: "Banners" },
+      { key: "retail-social", title: "Retail & Social" },
+      { key: "photoshoot", title: "Photoshoot" },
+      { key: "video", title: "Video" }
+    ];
+
+    const visualStoryMarkup = project.slug === "puma-birthday-bash"
+      ? `
+        <div class="case-media-sections">
+          ${birthdayBashMediaSections.map((section) => {
+            const sectionMedia = visualStoryAssets.filter((media) => {
+              const item = typeof media === "string" ? { group: "" } : media;
+              return item.group === section.key;
+            });
+            return `
+              <section class="case-media-group case-media-group--${section.key}" aria-labelledby="case-media-${section.key}">
+                <div class="case-media-group__head">
+                  <h3 id="case-media-${section.key}">${section.title}</h3>
+                </div>
+                <div class="case-media-group__grid">
+                  ${sectionMedia.map((media, mediaIndex) => renderCaseMediaItem(media, mediaIndex, true)).join("")}
+                </div>
+              </section>
+            `;
+          }).join("")}
+        </div>
+      `
+      : `
+        <div class="case-media-board${visualStoryAssets.length === 1 ? " case-media-board--single" : ""}">
+          ${visualStoryAssets.map((media, mediaIndex) => renderCaseMediaItem(media, mediaIndex)).join("")}
+        </div>
+      `;
+
     root.innerHTML = `
       <section class="section case-study">
         <div class="case-hero">
@@ -365,22 +418,11 @@
         </div>
 
         <div class="case-section case-section--visual">
-          <h2>Visual Storytelling</h2>
+          ${project.slug === "puma-birthday-bash"
+            ? `<div class="case-media-overview-head"><h2>Visual Storytelling</h2><span>Desktop &amp; mobile</span></div>`
+            : `<h2>Visual Storytelling</h2>`}
           ${birthdayBashMockup}
-          <div class="case-media-board${orderedVisualStoryAssets.length === 1 ? " case-media-board--single" : ""}">
-            ${orderedVisualStoryAssets.map((media, imageIndex) => {
-              const item = typeof media === "string" ? { type: "image", src: media } : media;
-              const mediaMarkup = item.type === "video"
-                ? `<video src="${item.src}" autoplay muted loop playsinline controls preload="metadata"></video>`
-                : `<img src="${item.src}" alt="${project.title} gallery image placeholder ${imageIndex + 1}" loading="lazy">`;
-              return `
-              <figure class="case-board-item case-board-item--${(imageIndex % 8) + 1}">
-                <div class="case-board-item__media">
-                  ${mediaMarkup}
-                </div>
-              </figure>
-            `;}).join("")}
-          </div>
+          ${visualStoryMarkup}
         </div>
 
         <div class="case-section">
@@ -465,6 +507,59 @@
     setupForm();
     setupDeviceMockups();
     setupBirthdayBashConfetti();
+    setupCaseMediaPreview();
+  }
+
+  function setupCaseMediaPreview() {
+    const triggers = document.querySelectorAll("[data-case-media-preview]");
+    if (!triggers.length) return;
+
+    let lastTrigger = null;
+    let modal = null;
+
+    const closePreview = () => {
+      if (!modal) return;
+      modal.remove();
+      modal = null;
+      document.body.classList.remove("media-preview-open");
+      lastTrigger?.focus();
+    };
+
+    const openPreview = (trigger) => {
+      closePreview();
+      lastTrigger = trigger;
+      const src = trigger.dataset.previewSrc;
+      const alt = trigger.dataset.previewAlt || "Project media preview";
+      if (!src) return;
+
+      modal = document.createElement("div");
+      modal.className = "case-media-preview";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", alt);
+      modal.innerHTML = `
+        <button class="case-media-preview__backdrop" type="button" data-case-media-close aria-label="Close image preview"></button>
+        <div class="case-media-preview__card">
+          <button class="case-media-preview__close" type="button" data-case-media-close aria-label="Close image preview">Close</button>
+          <img class="case-media-preview__image" src="${escapeAttribute(src)}" alt="${escapeAttribute(alt)}">
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+      document.body.classList.add("media-preview-open");
+      modal.querySelector("[data-case-media-close]")?.focus();
+      modal.addEventListener("click", (event) => {
+        if (event.target.closest("[data-case-media-close]")) closePreview();
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => openPreview(trigger));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closePreview();
+    });
   }
 
   function setupBirthdayBashConfetti() {

@@ -402,29 +402,27 @@
         </div>
       `;
 
-    root.innerHTML = `
-      <section class="section case-study">
-        <div class="case-hero">
-          <div>
-            <p class="eyebrow">${project.category}</p>
-            <h1 class="page-title reveal">${project.title}</h1>
-            <h2 class="case-hero__title">The Brief</h2>
-            <p class="project-summary">${project.fullDescription}</p>
-            <p class="case-services-line">${project.services.join(" | ")}</p>
-          </div>
-          <div class="case-hero__media">
-            <img src="${project.heroImage}" alt="${project.title} hero image placeholder">
+    const caseDetailMarkup = project.slug === "puma-birthday-bash"
+      ? `
+        <div class="case-section">
+          <h2>The Result</h2>
+          <div class="case-copy-block case-result-panel">
+            <p>${project.outcome}</p>
+            <p class="case-metric-line">
+              <span class="case-metric"><strong>+18%</strong> increase in sales</span>
+              <span class="case-metric"><strong>+24%</strong> increase in traffic</span>
+            </p>
           </div>
         </div>
 
-        <div class="case-section case-section--visual">
-          ${project.slug === "puma-birthday-bash"
-            ? `<div class="case-media-overview-head"><h2>Visual Storytelling</h2><span>Desktop &amp; mobile</span></div>`
-            : `<h2>Visual Storytelling</h2>`}
-          ${birthdayBashMockup}
-          ${visualStoryMarkup}
+        <div class="case-section">
+          <h2>Credits</h2>
+          <div class="case-copy-block">
+            <p>Marketing Design Team &mdash; Othneil &amp; Derrick</p>
+          </div>
         </div>
-
+      `
+      : `
         <div class="case-section">
           <h2>The Concept</h2>
           <div class="detail-grid">
@@ -452,6 +450,38 @@
           </div>
           <p class="case-services-line">${project.services.join(" | ")}</p>
         </div>
+      `;
+
+    root.innerHTML = `
+      <section class="section case-study${project.slug === "puma-birthday-bash" ? " case-study--puma-birthday-bash" : ""}">
+        <div class="case-hero">
+          <div>
+            <p class="eyebrow">${project.category}</p>
+            <h1 class="page-title reveal">${project.title}</h1>
+            <h2 class="case-hero__title">The Brief</h2>
+            <p class="project-summary">${project.fullDescription}</p>
+            ${project.slug === "puma-birthday-bash" ? `
+              <div class="case-hero__idea">
+                <h2 class="case-hero__title">The Idea</h2>
+                <p>${project.process}</p>
+              </div>
+            ` : ""}
+            <p class="case-services-line">${project.services.join(" | ")}</p>
+          </div>
+          <div class="case-hero__media">
+            <img src="${project.heroImage}" alt="${project.title} hero image placeholder">
+          </div>
+        </div>
+
+        <div class="case-section case-section--visual">
+          ${project.slug === "puma-birthday-bash"
+            ? `<div class="case-media-overview-head"><h2>Visual Storytelling</h2><span>Desktop &amp; mobile</span></div>`
+            : `<h2>Visual Storytelling</h2>`}
+          ${birthdayBashMockup}
+          ${visualStoryMarkup}
+        </div>
+
+        ${caseDetailMarkup}
 
         <div class="case-nav">
           <a class="button button--secondary magnetic" href="project.html?slug=${prev.slug}">Previous Project</a>

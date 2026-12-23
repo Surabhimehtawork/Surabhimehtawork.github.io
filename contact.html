@@ -22,34 +22,32 @@
       <section class="section contact-page">
         <div class="split-panel">
           <div class="split-panel__content">
-            <p>Use the inquiry form for collaborations, freelance work, and creative partnerships. On this static site, the form opens a prefilled email draft in your default mail app so you can review and send it there.</p>
+            <p>Use the inquiry form for collaborations, freelance work, and creative partnerships.</p>
             <ul class="fact-list">
-              <li>Email: surbhimehta012@gmail.com</li>
+              <li>Email: <a class="inline-link" href="mailto:surbhimehta012@gmail.com" data-contact-email>surbhimehta012@gmail.com</a></li>
               <li>Location: Tempe, Arizona USA</li>
             </ul>
           </div>
           <div class="split-panel__content">
-            <form class="contact-form" data-contact-form novalidate>
-              <input type="hidden" name="form-name" value="Surabhi Portfolio Inquiry">
-              <input type="text" name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <input type="hidden" name="submittedAt" data-submitted-at>
+            <form class="contact-form" method="post" data-contact-form novalidate>
               <div class="form-field">
                 <label for="name">Name</label>
-                <input id="name" name="name" type="text" required>
-                <p class="field-error" data-error-for="name"></p>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+                <p class="field-error" id="name-error" data-error-for="name"></p>
               </div>
               <div class="form-field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" required>
-                <p class="field-error" data-error-for="email"></p>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+                <p class="field-error" id="email-error" data-error-for="email"></p>
               </div>
               <div class="form-field">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" rows="6" required></textarea>
-                <p class="field-error" data-error-for="message"></p>
+                <textarea id="message" name="message" rows="6" aria-describedby="message-error" required></textarea>
+                <p class="field-error" id="message-error" data-error-for="message"></p>
               </div>
-              <button class="button magnetic" type="submit">Send Inquiry</button>
-              <p class="form-status" data-form-status aria-live="polite"></p>
+              <button class="button magnetic" type="submit" disabled>Open Email Draft</button>
+              <p class="form-status" data-form-status role="status"></p>
+              <noscript><p>Use the email link to send an inquiry.</p></noscript>
             </form>
           </div>
         </div>

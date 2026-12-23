@@ -1,5 +1,6 @@
 (function () {
   const data = window.siteData;
+  const publicProjects = data.projects.filter((project) => !project.draft);
   const config = window.siteConfig || {};
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const escapeAttribute = (value) => String(value)
@@ -108,7 +109,7 @@
     const viewport = track?.closest(".work-carousel__viewport");
     if (!track || !prev || !next || !dots || !viewport) return;
 
-    const projects = [...data.projects].sort((a, b) => a.order - b.order);
+    const projects = [...publicProjects].sort((a, b) => a.order - b.order);
     let currentIndex = 0;
     let touchStartX = 0;
     let touchStartY = 0;
@@ -239,13 +240,16 @@
   function renderWorkArchive() {
     const root = document.querySelector("[data-project-archive]");
     const filters = document.querySelector("[data-project-filters]");
-    const count = document.querySelector("[data-project-count]");
     const loadMore = document.querySelector("[data-load-more]");
-    if (!root || !filters || !count) return;
+    if (!root || !filters) return;
 
-    const categories = ["All", ...new Set(data.projects.map((project) => project.category))];
+    const archiveProjects = [
+      ...publicProjects.filter((project) => !project.workInProgress),
+      ...publicProjects.filter((project) => project.workInProgress)
+    ];
+    const categories = ["All", ...new Set(archiveProjects.map((project) => project.category))];
     let activeCategory = "All";
-    let visibleCount = data.projects.length;
+    let visibleCount = publicProjects.length;
 
     filters.innerHTML = categories.map((category, index) => `
       <button class="filter-chip ${index === 0 ? "is-active" : ""}" type="button" data-filter="${category}">
@@ -254,8 +258,7 @@
     `).join("");
 
     const renderArchive = () => {
-      const filtered = data.projects.filter((project) => activeCategory === "All" || project.category === activeCategory);
-      count.textContent = String(filtered.length);
+      const filtered = archiveProjects.filter((project) => activeCategory === "All" || project.category === activeCategory);
       root.innerHTML = filtered.map((project, index) => `
         <article class="archive-card" ${index >= visibleCount ? "hidden" : ""}>
           <a href="project.html?slug=${project.slug}">
@@ -265,6 +268,7 @@
                 <span>${project.client}</span>
                 <span>${project.year}</span>
                 <span>${project.category}</span>
+                ${project.workInProgress ? "<span>Work in progress</span>" : ""}
               </div>
               <h2 class="archive-card__title">${project.title}</h2>
               <p>${project.shortDescription}</p>
@@ -279,13 +283,13 @@
       const button = event.target.closest("[data-filter]");
       if (!button) return;
       activeCategory = button.dataset.filter;
-      visibleCount = data.projects.length;
+      visibleCount = publicProjects.length;
       filters.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("is-active", chip === button));
       renderArchive();
     });
 
     loadMore?.addEventListener("click", () => {
-      visibleCount += data.projects.length;
+      visibleCount += publicProjects.length;
       renderArchive();
     });
 
@@ -296,11 +300,15 @@
     const root = document.querySelector("[data-project-template]");
     if (!root) return;
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug") || data.projects[0].slug;
-    const project = data.projects.find((item) => item.slug === slug) || data.projects[0];
-    const index = data.projects.findIndex((item) => item.slug === project.slug);
-    const prev = data.projects[(index - 1 + data.projects.length) % data.projects.length];
-    const next = data.projects[(index + 1) % data.projects.length];
+    const requestedProject = data.projects.find((item) => item.slug === params.get("slug"));
+    if (requestedProject?.draft || !publicProjects.length) {
+      window.location.replace("work.html");
+      return;
+    }
+    const project = requestedProject || publicProjects[0];
+    const index = publicProjects.indexOf(project);
+    const prev = publicProjects[(index - 1 + publicProjects.length) % publicProjects.length];
+    const next = publicProjects[(index + 1) % publicProjects.length];
 
     document.title = `${project.title} | Surabhi Mehta`;
 
@@ -540,29 +548,58 @@
   function renderAboutPage() {
     const root = document.querySelector("[data-about-page]");
     if (!root) return;
+
+    const selectedWork = publicProjects
+      .filter((project) => project.featured)
+      .sort((a, b) => a.order - b.order)
+      .slice(0, 5);
+
     root.innerHTML = `
-      <div class="about-layout">
-        <div class="about-image-stack">
-          <img src="assets/portrait-studio.png" alt="Studio portrait of Surabhi Mehta." loading="lazy">
+      <div class="about-card">
+        <div class="about-card__header">
+          <div class="about-avatar">
+            <img src="assets/me-monotone.png" alt="Portrait of Surabhi Mehta." loading="lazy">
+          </div>
+          <div>
+            <p class="eyebrow">${data.profile.title}</p>
+            <h2 class="section-title reveal">${data.profile.name}</h2>
+          </div>
+          <div class="about-resume-actions" role="group" aria-label="Resume">
+            <a class="button button--secondary button--small magnetic" href="${data.profile.resumeUrl}" target="_blank" rel="noreferrer noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+              ${data.profile.viewResumeLabel}
+            </a>
+            <a class="button button--small magnetic" href="${data.profile.resumeUrl}" download="Surabhi-Mehta-Visual-Designer-Resume.pdf">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+              </svg>
+              ${data.profile.resumeLabel}
+            </a>
+          </div>
         </div>
-        <div class="about-card">
-          <p class="eyebrow">Biography</p>
-          <h2 class="section-title reveal">${data.profile.name}</h2>
-          <p>${data.profile.bioShort}</p>
-          <p>${data.profile.bioLong}</p>
-          <div class="detail-grid">
-            <div class="detail-panel"><strong>Philosophy</strong><p>${data.profile.philosophy}</p></div>
-            <div class="detail-panel"><strong>Experience</strong><p>${data.profile.yearsExperience} years across identity, packaging, social, and web.</p></div>
-            <div class="detail-panel"><strong>Tools</strong><p>${data.profile.tools.join(", ")}</p></div>
-            <div class="detail-panel"><strong>Selected clients</strong><p>${data.profile.selectedClients.join(", ")}</p></div>
-            <div class="detail-panel"><strong>Education</strong><p>${data.profile.education}</p></div>
-            <div class="detail-panel"><strong>Personal interests</strong><p>Food styling, travel rituals, tactile packaging, quiet hospitality, and image research.</p></div>
-          </div>
-          <div class="section-actions">
-            <a class="button magnetic" href="${data.profile.resumeUrl}" download="Surabhi-Mehta-Visual-Designer-Resume.pdf">${data.profile.resumeLabel}</a>
-            <a class="button button--secondary magnetic" href="${data.profile.resumeUrl}" target="_blank" rel="noreferrer noopener">${data.profile.viewResumeLabel}</a>
-            <a class="button button--secondary magnetic" href="contact.html">Let's Work Together</a>
-          </div>
+        <p>${data.profile.aboutIntro}</p>
+        <p>${data.profile.bioLong}</p>
+        <section class="about-work" aria-labelledby="about-work-title">
+          <h3 id="about-work-title">Selected Work</h3>
+          <ul class="about-work__links" role="list">
+            ${selectedWork.map((project) => `
+              <li><a class="inline-link" href="project.html?slug=${encodeURIComponent(project.slug)}">${escapeAttribute(project.title)}</a></li>
+            `).join("")}
+          </ul>
+        </section>
+        <div class="detail-grid">
+          <div class="detail-panel"><strong>Experience</strong><p>${data.profile.yearsExperience} years in visual design, including leading visual design for PUMA India’s ecommerce website and app.</p></div>
+          <div class="detail-panel"><strong>Design Focus</strong><p>Campaign art direction, web and app design, brand identity, packaging, and retail creative.</p></div>
+          <div class="detail-panel"><strong>Tools</strong><p>${data.profile.tools.join(", ")}</p></div>
+          <div class="detail-panel"><strong>Education</strong><p>${data.profile.education}</p></div>
+          <div class="detail-panel"><strong>Based In</strong><p>${data.profile.location}</p></div>
+          <div class="detail-panel"><strong>Off the Clock</strong><p>I cook, style, and photograph food for <a class="inline-link" href="index.html#food">Stay Fed</a>.</p></div>
+        </div>
+        <div class="section-actions">
+          <a class="button button--secondary magnetic" href="contact.html">Let's Work Together</a>
         </div>
       </div>
     `;
@@ -898,56 +935,54 @@
   function setupForm() {
     const form = document.querySelector("[data-contact-form]");
     if (!form) return;
-    const status = form.querySelector("[data-form-status]");
-    const submittedAt = form.querySelector("[data-submitted-at]");
-    if (submittedAt) submittedAt.value = String(Date.now());
 
-    form.addEventListener("submit", async (event) => {
+    const status = form.querySelector("[data-form-status]");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const emailLink = document.querySelector("[data-contact-email]");
+    const recipient = String(config.contactEmail || data.profile.email || emailLink?.textContent || "").trim();
+    const mailto = `mailto:${encodeURIComponent(recipient).replace("%40", "@")}`;
+
+    if (emailLink && recipient) {
+      emailLink.href = mailto;
+      emailLink.textContent = recipient;
+    }
+    submitButton.disabled = false;
+
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
+
       clearErrors(form);
+      status.textContent = "";
+      status.classList.remove("is-error");
       const formData = new FormData(form);
+
       const errors = validateForm(formData);
-      if (Object.keys(errors).length) {
+      const invalidFields = Object.keys(errors);
+      if (invalidFields.length) {
         Object.entries(errors).forEach(([field, message]) => {
           const errorNode = form.querySelector(`[data-error-for='${field}']`);
           if (errorNode) errorNode.textContent = message;
+          form.elements.namedItem(field)?.setAttribute("aria-invalid", "true");
         });
-        status.textContent = "Please review the highlighted fields and try again.";
-        status.classList.remove("is-success");
+        status.textContent = "Please review the fields with errors and try again.";
+        status.classList.add("is-error");
+        form.elements.namedItem(invalidFields[0])?.focus();
         return;
       }
 
-      if (formData.get("company")) return;
-      const startedAt = Number(formData.get("submittedAt") || Date.now());
-      if (Date.now() - startedAt < 1500) {
-        status.textContent = "Please take a moment before submitting.";
-        status.classList.remove("is-success");
+      if (!recipient) {
+        status.textContent = "The contact email is unavailable.";
+        status.classList.add("is-error");
         return;
       }
 
-      try {
-        const recipient = String(
-          config.contactEmail || data.profile.email || form.getAttribute("data-contact-email") || ""
-        ).trim();
-        if (!recipient) throw new Error("Missing contact email");
-
-        const name = String(formData.get("name") || "").trim();
-        const email = String(formData.get("email") || "").trim();
-        const message = String(formData.get("message") || "").trim();
-        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-        );
-        window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${subject}&body=${body}`;
-
-        form.reset();
-        if (submittedAt) submittedAt.value = String(Date.now());
-        status.textContent = "Your email draft is ready to send in your mail app.";
-        status.classList.add("is-success");
-      } catch (error) {
-        status.textContent = "The email draft could not be opened right now. You can still reach out directly at the address listed on this page.";
-        status.classList.remove("is-success");
-      }
+      const name = String(formData.get("name")).trim();
+      const email = String(formData.get("email")).trim();
+      const message = String(formData.get("message")).trim();
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`);
+      window.location.href = `${mailto}?subject=${subject}&body=${body}`;
+      status.textContent = "Finish sending in your email app, or use the email link on this page.";
     });
   }
 
@@ -966,6 +1001,7 @@
 
   function clearErrors(form) {
     form.querySelectorAll(".field-error").forEach((node) => { node.textContent = ""; });
+    form.querySelectorAll('[aria-invalid="true"]').forEach((field) => field.removeAttribute("aria-invalid"));
   }
 
   function setActiveNavLink() {

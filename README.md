@@ -38,11 +38,7 @@ Then open `http://localhost:8080`.
 
 ## Contact form setup
 
-1. Edit `site-config.js`.
-2. Add your production domain and form endpoint.
-3. Supported endpoints can include Formspree or another JSON form receiver.
-
-If `formEndpoint` is blank, the form will still validate and show a local success message for previewing.
+The Contact form validates the fields and opens a prefilled draft in the visitor’s email app. The visitor reviews and sends the draft there. The recipient comes from `siteData.profile.email` in `data.js` or an optional `contactEmail` override in `site-config.js`.
 
 ## Deployment
 

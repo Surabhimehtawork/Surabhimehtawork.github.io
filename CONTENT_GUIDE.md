@@ -32,12 +32,12 @@ Recommended aspect ratios:
 
 ## Contact form destination
 
-Edit `site-config.js`:
+The Contact form opens a prefilled email draft. The default recipient is `siteData.profile.email` in `data.js`. You can override it in `site-config.js`:
 
 ```js
 window.siteConfig = {
   siteUrl: "https://your-domain.com",
-  formEndpoint: "https://formspree.io/f/your-form-id",
+  contactEmail: "hello@your-domain.com",
   socialLinks: {
     instagram: "https://www.instagram.com/your-account/",
     linkedin: "https://www.linkedin.com/in/your-account/",
@@ -93,7 +93,7 @@ window.siteConfig = {
 - Focus-visible states added
 - Mobile menu includes `aria-expanded` and background scroll lock
 - Accordions use native buttons and `hidden` states
-- Form uses labels, inline errors, honeypot, and live status text
+- Form uses labels, inline errors, and live status text
 - Animations rely on opacity and transform where possible
 - Placeholder images are local and lightweight
 

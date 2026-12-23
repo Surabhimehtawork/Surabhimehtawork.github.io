@@ -8,11 +8,10 @@ window.siteData = {
     availability: "Available for select freelance projects",
     yearsExperience: "6+",
     bioShort: "Surabhi Mehta is a visual designer focused on brand storytelling, digital experiences, and content systems that feel warm, contemporary, and emotionally clear.",
-    bioLong: "Her work lives at the intersection of editorial sensitivity and practical design systems, shaping everything from launch identities and websites to social content and packaging concepts.",
-    philosophy: "The strongest visual systems feel considered without becoming cold. They guide, invite, and leave room for personality.",
-    tools: ["Figma", "Adobe Creative Suite", "Notion", "Framer", "After Effects", "Lightroom"],
-    selectedClients: ["Puma", "Royal Challengers Bangalore", "Luma Wellness", "Aurora House", "Cascade Journal", "Saffron Shelf"],
-    education: "Placeholder: B.Des. / Visual Communication",
+    aboutIntro: "I’m a visual designer working across brand identity, campaigns, and ecommerce. I use typography, imagery, and layout to build a visual language that can carry through from a launch banner to an app screen or a store display.",
+    bioLong: "At PUMA India, I worked on campaigns from concept through rollout across web, app, email, social, and retail. My work includes same-day launch creative for the RCB jersey, digital and in-store artwork for Propah Lady, and the cross-channel Birthday Bash campaign.",
+    tools: ["Adobe Illustrator", "Photoshop", "InDesign", "After Effects", "Premiere Pro", "Figma"],
+    education: "Bachelor’s in Visual Communication (Graphic Design), United World Institute of Design, Gandhinagar, India, 2018.",
     resumeLabel: "Download Resume",
     viewResumeLabel: "View Resume",
     resumeUrl: "assets/Surabhi%20Mehta%20S%20Visual%20Designer%20Resume.pdf"
@@ -182,6 +181,7 @@ window.siteData = {
     },
     {
       slug: "puma-india-sustainable-packaging",
+      draft: true,
       title: "Puma India Sustainable Packaging",
       client: "Puma India",
       year: "2021",
@@ -208,6 +208,7 @@ window.siteData = {
     },
     {
       slug: "prowl-fest",
+      draft: true,
       title: "Prowl Fest",
       client: "Puma",
       year: "2022",
@@ -234,6 +235,7 @@ window.siteData = {
     },
     {
       slug: "fresh-drip",
+      workInProgress: true,
       title: "Fresh Drip",
       client: "Puma",
       year: "2022",
@@ -260,6 +262,7 @@ window.siteData = {
     },
     {
       slug: "indbest-branding",
+      draft: true,
       title: "INDBEST Branding",
       client: "INDBEST",
       year: "2020",

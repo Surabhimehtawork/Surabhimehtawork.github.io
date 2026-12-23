@@ -87,25 +87,76 @@ window.siteData = {
       client: "Puma",
       year: "2019",
       category: "Campaign Design",
-      services: ["Website Banners", "Mobile Banners", "Retail Standees"],
-      role: "Campaign Creative Team",
+      services: ["Digital Assets", "Retail Creatives"],
+      role: "Digital Agency Partner — Digitas, Marketing Design Team — Anagha",
       timeline: "AW19 campaign rollout",
       shortDescription: "AW19 women's campaign creative spanning digital banners and in-store communication.",
-      fullDescription: "Propah Lady challenged the unwritten rules handed to women about how to sit, speak, and compete. Fronted by athletes and public figures who had already broken them, the campaign invited women to write their own rules instead. I worked on the campaign creative team, producing the website and mobile banners and developing the content for in-store standees.",
-      coverImage: "assets/scrolling-images/2_tilt.jpg",
-      heroImage: "assets/scrolling-images/PL.png",
-      gallery: ["assets/scrolling-images/2_tilt.jpg", "assets/scrolling-images/PL.png", "assets/scrolling-images/Prowl-fest-desktop-banner-v2.gif"],
+      fullDescription: "Propah Lady challenged the unwritten rules handed to women about how to sit, speak, and compete. Fronted by athletes and public figures who had already broken them, the campaign invited women to write their own rules instead. I worked on the campaign creative team, producing the website and mobile banners and developing the content for in-store creatives.",
+      coverImage: "assets/propah-lady/digital-assets/propah-lady-homepage-banner.jpg",
+      heroImage: "assets/propah-lady/digital-assets/propah-lady-homepage-banner.jpg",
+      mediaSections: [
+        { key: "digital", title: "Digital", layout: "mosaic" },
+        { key: "in-store", title: "In Store Creatives", layout: "mosaic" }
+      ],
+      gallery: [
+        { type: "image", group: "digital", layout: "wide", src: "assets/propah-lady/digital-assets/Propah-lady-womens-page-banner-desktop.jpg", alt: "Propah Lady desktop banner for the Puma women's page", width: 1920, height: 504 },
+        {
+          type: "stack",
+          group: "digital",
+          layout: "mobile-page",
+          label: "Propah Lady mobile landing page",
+          images: [
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_01.jpg", alt: "Mobile landing page introduction and Propah Lady campaign statement", width: 1536, height: 601 },
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_02.jpg", alt: "Mobile landing page campaign film artwork", width: 1536, height: 865 },
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-03-04.png", alt: "Joined mobile landing page artwork featuring the collections and campaign portraits", width: 1536, height: 3867 },
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_05.jpg", alt: "Chat Propah-ly mobile callout", width: 1536, height: 351 },
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_06.jpg", alt: "Download Propah artworks mobile callout", width: 1536, height: 477 }
+          ]
+        },
+        {
+          type: "stack",
+          group: "digital",
+          layout: "emailers",
+          label: "Propah Lady campaign emailers",
+          images: [
+            { src: "assets/propah-lady/digital-assets/Propah-lady-emailer.jpg", alt: "Propah Lady campaign introduction email", width: 1360, height: 2306 },
+            { src: "assets/propah-lady/digital-assets/Rev.Propah-lady-emailer_18-10-19.jpg", alt: "Propah Lady email featuring the running, training and sportstyle collections", width: 1280, height: 2313 }
+          ]
+        },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_07.jpg", alt: "Trending Now artwork with a blue illustrated Propah Lady portrait", width: 480, height: 320 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_08.jpg", alt: "Trending Now artwork with a seated figure in an illustrated collage", width: 480, height: 320 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now-_09.jpg", alt: "Trending Now artwork with a skateboarder illustrated against black", width: 480, height: 320 },
+        { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_01.jpg", alt: "Propah Lady campaign portrait of Anjali Lama", width: 1080, height: 1080 },
+        { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_02.jpg", alt: "Propah Lady campaign portrait of Sara Ali Khan", width: 1080, height: 1080 },
+        { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_03.jpg", alt: "Propah Lady campaign portrait of Mary Kom", width: 1080, height: 1080 },
+        { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_04.jpg", alt: "Propah Lady campaign portrait of Dutee Chand", width: 1080, height: 1080 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_01.jpg", alt: "To Run canvas ad for the Propah Lady running collection", width: 1080, height: 1080 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_02.jpg", alt: "To Train canvas ad for the Propah Lady training collection", width: 1080, height: 1080 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_03.jpg", alt: "To Chill canvas ad for the Propah Lady sportstyle collection", width: 1080, height: 1080 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_01_.gif", alt: "Animated I'm a Propah Lady illustrated sticker", width: 410, height: 310 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_02_.gif", alt: "Animated Sit Propah-ly campaign lettering", width: 351, height: 310 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_03_.gif", alt: "Animated makeup compact sticker", width: 236, height: 310 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_04_.gif", alt: "Animated burger sticker from the Propah Lady campaign", width: 368, height: 583 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_05_.gif", alt: "Propah Lady animated campaign sticker", width: 410, height: 254 },
+        { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_06_.gif", alt: "Animated Who's a Propah Lady? dialog box", width: 602, height: 254 },
+        { type: "image", group: "in-store", layout: "store-overview", src: "assets/propah-lady/store/9068974_store_images_0.webp", alt: "Wide view of the Puma store with Propah Lady campaign pillars and displays", width: 800, height: 600 },
+        { type: "image", group: "in-store", layout: "store-display", src: "assets/propah-lady/store/9068974_store_images_54.webp", alt: "Propah Lady merchandise display with campaign artwork and a QR sign", width: 800, height: 1067 },
+        { type: "image", group: "in-store", src: "assets/propah-lady/store/9068974_store_images_10.webp", alt: "Propah Lady fitting room with framed Rules of Etiquette campaign posters", width: 800, height: 1067 },
+        { type: "image", group: "in-store", src: "assets/propah-lady/store/9068974_store_images_14.webp", alt: "Close-up of the framed Sit Propah-ly and Workout Propah-ly posters", width: 800, height: 1067 },
+        { type: "image", group: "in-store", src: "assets/propah-lady/store/A4_QR-Store_Propah-Lady-.jpg", alt: "In-store Propah Lady poster with QR codes for campaign looks", width: 2480, height: 3508 },
+        { type: "image", group: "in-store", src: "assets/propah-lady/store/Poster_Propah-Lady-Store-Event_Exclusive_.jpg", alt: "Get Your Propah On in-store event poster", width: 2480, height: 3508 }
+      ],
       challenge: "The campaign needed to feel loud, culturally current, and digitally adaptable while still holding one clear feminist point of view across ecommerce and physical retail surfaces.",
-      process: "I translated the campaign narrative into web banners, mobile adaptations, and standee content, focusing on hierarchy, readability, and attitude so the message stayed sharp across every format.",
+      process: "I translated the campaign narrative into web banners, mobile adaptations, and retail creatives, focusing on hierarchy, readability, and attitude so the message stayed sharp across every format.",
       outcome: "The result carried the campaign voice consistently across web, mobile, and in-store surfaces, helping the larger visual system feel unified instead of fragmented by channel.",
-      metrics: ["Website and mobile banner suite produced for campaign rollout", "In-store standee content developed for retail communication"],
+      metrics: ["Website and mobile banner suite produced for campaign rollout", "In-store retail creatives developed for retail communication"],
       testimonial: "The campaign system felt bold, consistent, and unmistakably current.",
       featured: true,
       order: 3,
       industry: "Sportswear",
       audience: "Young women engaging with fashion, sport, and culture-led campaign messaging",
       constraints: "Needed strong message clarity across multiple banner sizes and in-store display formats",
-      processSteps: ["Campaign message distillation", "Website banner design", "Mobile adaptation", "Retail standee content"]
+      processSteps: ["Campaign message distillation", "Website banner design", "Mobile adaptation", "Retail creatives"]
     },
     {
       slug: "puma-india-sustainable-packaging",
@@ -219,6 +270,7 @@ window.siteData = {
       category: "Campaign Design",
       services: ["Concept Development", "Digital Creative", "Campaign Design"],
       role: "Brand and Campaign Designer",
+      credits: "Marketing Design Team — Othneil & Derrick",
       timeline: "2 weeks",
       shortDescription: "A 75th-anniversary retail campaign spanning ecommerce, paid social, in-store banners, and a dedicated photoshoot.",
       fullDescription: "A 75th-anniversary retail campaign spanning e-commerce, paid social, in-store banners, and a dedicated photoshoot - built around one modular system flexible enough to scale fast across every placement without losing its playful, branded voice.",
@@ -246,7 +298,10 @@ window.siteData = {
       challenge: "The campaign needed one modular system flexible enough to scale fast across every placement without losing its playful, branded voice.",
       process: "Inspired by childhood birthday parties - bright colors, balloons, and confetti - the idea gave the sale a playful, county-fair energy that still felt unmistakably on-brand.",
       outcome: "A 360-degree launch across web, app, social, and paid - held together beautifully across every format.",
-      metrics: ["+18% increase in sales", "+24% increase in traffic"],
+      metrics: [
+        { value: "+18%", label: "increase in sales" },
+        { value: "+24%", label: "increase in traffic" }
+      ],
       testimonial: "Held together beautifully across every format.",
       featured: true,
       order: 1,
@@ -263,12 +318,24 @@ window.siteData = {
       category: "Launch Creative",
       services: ["On-Set Direction", "Banner Design", "Rapid Turnaround"],
       role: "Campaign Designer",
+      credits: "Marketing Team - Gurleen",
       timeline: "Same-day turnaround",
       shortDescription: "On-set direction and same-day banner design for the 2023 jersey launch across ecommerce, app, and social.",
       fullDescription: "For the 2023 Puma x RCB jersey launch, the work moved from live shoot support to approved launch creative within hours. The project combined on-set decision-making with rapid banner design so the final assets could go live across ecommerce, app, and social while the moment was still hot.",
-      coverImage: "assets/project-cascade.svg",
-      heroImage: "assets/project-cascade.svg",
-      gallery: ["assets/project-cascade.svg", "assets/scrolling-images/Birthday-Bash-2d-banners-working-file-.jpg", "assets/scrolling-images/2_tilt.jpg"],
+      coverImage: "assets/rcb/Untitled-3Artboard 1.jpg",
+      heroImage: "assets/rcb/rcb-post-23-tw.jpg",
+      gallery: [
+        { type: "image", src: "assets/rcb/rcb-post-23-tw.jpg", alt: "Puma and Royal Challengers Bangalore official team kit partner launch banner", layout: "wide", fit: "cover" },
+        {
+          type: "carousel",
+          label: "Puma x RCB jersey launch social post",
+          slides: [
+            { src: "assets/rcb/rcb-carousel-post_01.jpg", alt: "Left half of the campaign artwork, with three RCB players and the Puma and RCB logos" },
+            { src: "assets/rcb/rcb-carousel-post_02.jpg", alt: "Right half of the campaign artwork, continuing the lineup with two RCB players" }
+          ]
+        },
+        { type: "image", src: "assets/rcb/Untitled-3Artboard 1.jpg", alt: "Square Puma and RCB official team kit partner launch artwork", layout: "square", fit: "cover" }
+      ],
       challenge: "The launch demanded speed without sacrificing clarity. Creative decisions needed to happen on set and continue straight through post-production so the banners could be delivered the same day.",
       process: "I supported the shoot with a clear understanding of the final banner needs, then moved directly into layout, cropping, hierarchy, and approval-ready outputs. The design system had to stay sharp under time pressure while still feeling premium and launch-worthy.",
       outcome: "The campaign proved that fast-turnaround launch work can still feel considered when the concept, art direction, and production logic are aligned from the start.",

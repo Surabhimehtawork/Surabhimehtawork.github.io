@@ -347,17 +347,57 @@
       </div>
     ` : "";
 
+    const renderCaseImage = (src, alt, { width, height } = {}) => `
+      <button class="case-media-preview-trigger" type="button" data-case-media-preview data-preview-src="${escapeAttribute(src)}" data-preview-alt="${escapeAttribute(alt)}" aria-label="Open full size image: ${escapeAttribute(alt)}">
+        <img src="${escapeAttribute(src)}" alt="${escapeAttribute(alt)}"${width && height ? ` width="${width}" height="${height}"` : ""} loading="lazy">
+      </button>
+    `;
+
+    const renderCaseCarousel = ({ label, slides }) => `
+      <div class="case-carousel" role="group" aria-roledescription="carousel" aria-label="${escapeAttribute(label)}" data-case-carousel>
+        <div class="case-carousel__frame">
+          <div class="case-carousel__track" data-carousel-track>
+            ${slides.map(({ src, alt }, index) => `
+              <div class="case-carousel__slide" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${slides.length}" data-carousel-slide>
+                ${renderCaseImage(src, alt)}
+              </div>
+            `).join("")}
+          </div>
+          <button class="case-carousel__arrow case-carousel__arrow--previous" type="button" aria-label="Previous slide" data-carousel-previous><span aria-hidden="true">‹</span></button>
+          <button class="case-carousel__arrow case-carousel__arrow--next" type="button" aria-label="Next slide" data-carousel-next><span aria-hidden="true">›</span></button>
+        </div>
+        <div class="case-carousel__dots" role="group" aria-label="Choose a slide">
+          ${slides.map((_, index) => `
+            <button class="case-carousel__dot" type="button" aria-label="Go to slide ${index + 1}" data-carousel-dot></button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
     const renderCaseMediaItem = (media, mediaIndex, isSectioned = false) => {
       const item = typeof media === "string" ? { type: "image", src: media } : media;
       const alt = item.alt || `${project.title} gallery image ${mediaIndex + 1}`;
       const layoutClass = item.layout ? ` case-board-item--layout-${item.layout}` : "";
       const fitClass = item.fit ? ` case-board-item--fit-${item.fit}` : "";
       const positionClass = isSectioned ? " case-media-group__item" : ` case-board-item--${(mediaIndex % 8) + 1}`;
+
+      if (item.type === "carousel") {
+        return `<figure class="case-board-item case-board-item--carousel">${renderCaseCarousel(item)}</figure>`;
+      }
+
+      if (item.type === "stack") {
+        return `
+          <figure class="case-board-item${positionClass}${layoutClass}">
+            <div class="case-media-stack" role="group" aria-label="${escapeAttribute(item.label)}">
+              ${item.images.map((image) => renderCaseImage(image.src, image.alt, image)).join("")}
+            </div>
+          </figure>
+        `;
+      }
+
       const mediaMarkup = item.type === "video"
         ? `<video src="${escapeAttribute(item.src)}"${prefersReducedMotion ? "" : " autoplay"} muted loop playsinline controls preload="metadata" aria-label="${escapeAttribute(alt)}"></video>`
-        : `<button class="case-media-preview-trigger" type="button" data-case-media-preview data-preview-src="${escapeAttribute(item.src)}" data-preview-alt="${escapeAttribute(alt)}" aria-label="Open full size image: ${escapeAttribute(alt)}">
-            <img src="${escapeAttribute(item.src)}" alt="${escapeAttribute(alt)}" loading="lazy">
-          </button>`;
+        : renderCaseImage(item.src, alt, item);
 
       return `
         <figure class="case-board-item${positionClass}${layoutClass}${fitClass}">
@@ -375,16 +415,18 @@
       { key: "video", title: "Video" }
     ];
 
-    const visualStoryMarkup = project.slug === "puma-birthday-bash"
+    const mediaSections = birthdayBashMockup ? birthdayBashMediaSections : project.mediaSections;
+    const visualStoryMarkup = mediaSections?.length
       ? `
         <div class="case-media-sections">
-          ${birthdayBashMediaSections.map((section) => {
+          ${mediaSections.map((section) => {
             const sectionMedia = visualStoryAssets.filter((media) => {
               const item = typeof media === "string" ? { group: "" } : media;
               return item.group === section.key;
             });
+            const layoutClass = section.layout ? ` case-media-group--${section.layout}` : "";
             return `
-              <section class="case-media-group case-media-group--${section.key}" aria-labelledby="case-media-${section.key}">
+              <section class="case-media-group case-media-group--${section.key}${layoutClass}" aria-labelledby="case-media-${section.key}">
                 <div class="case-media-group__head">
                   <h3 id="case-media-${section.key}">${section.title}</h3>
                 </div>
@@ -402,86 +444,53 @@
         </div>
       `;
 
-    const caseDetailMarkup = project.slug === "puma-birthday-bash"
-      ? `
-        <div class="case-section">
-          <h2>The Result</h2>
-          <div class="case-copy-block case-result-panel">
-            <p>${project.outcome}</p>
-            <p class="case-metric-line">
-              <span class="case-metric"><strong>+18%</strong> increase in sales</span>
-              <span class="case-metric"><strong>+24%</strong> increase in traffic</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>Credits</h2>
-          <div class="case-copy-block">
-            <p>Marketing Design Team &mdash; Othneil &amp; Derrick</p>
-          </div>
-        </div>
-      `
-      : `
-        <div class="case-section">
-          <h2>The Concept</h2>
-          <div class="detail-grid">
-            <div class="detail-panel"><strong>Challenge</strong><p>${project.challenge}</p></div>
-            <div class="detail-panel"><strong>Idea</strong><p>${project.process}</p></div>
-            <div class="detail-panel"><strong>Audience</strong><p>${project.audience}</p></div>
-            <div class="detail-panel"><strong>Constraints</strong><p>${project.constraints}</p></div>
-            <div class="detail-panel"><strong>Approach</strong><ul class="case-list">${project.processSteps.map((step) => `<li>${step}</li>`).join("")}</ul></div>
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>The Result</h2>
-          <div class="detail-panel">
-            <p>${project.outcome}</p>
-            <ul class="case-list">${project.metrics.map((metric) => `<li>${metric}</li>`).join("")}</ul>
-            <p><strong>Client feedback:</strong> ${project.testimonial}</p>
-          </div>
-        </div>
-
-        <div class="case-section">
-          <h2>Credits</h2>
-          <div class="detail-grid detail-grid--compact">
-            <div class="detail-panel"><strong>Role</strong><p>${project.role}</p></div>
-          </div>
-          <p class="case-services-line">${project.services.join(" | ")}</p>
-        </div>
-      `;
+    const resultMetrics = project.metrics.map((metric) => {
+      const { value, label } = typeof metric === "string" ? { label: metric } : metric;
+      return `<li class="case-metric">${value ? `<strong>${value}</strong>` : ""}<span>${label}</span></li>`;
+    }).join("");
 
     root.innerHTML = `
-      <section class="section case-study${project.slug === "puma-birthday-bash" ? " case-study--puma-birthday-bash" : ""}">
+      <section class="section case-study${project.slug === "puma-rcb-jersey-launch" ? " case-study--puma-rcb-jersey-launch" : ""}">
         <div class="case-hero">
           <div>
             <p class="eyebrow">${project.category}</p>
             <h1 class="page-title reveal">${project.title}</h1>
             <h2 class="case-hero__title">The Brief</h2>
             <p class="project-summary">${project.fullDescription}</p>
-            ${project.slug === "puma-birthday-bash" ? `
-              <div class="case-hero__idea">
-                <h2 class="case-hero__title">The Idea</h2>
-                <p>${project.process}</p>
-              </div>
-            ` : ""}
+            <div class="case-hero__idea">
+              <h2 class="case-hero__title">The Idea</h2>
+              <p>${project.process}</p>
+            </div>
             <p class="case-services-line">${project.services.join(" | ")}</p>
           </div>
           <div class="case-hero__media">
-            <img src="${project.heroImage}" alt="${project.title} hero image placeholder">
+            <img src="${project.heroImage}" alt="${project.title} campaign hero image">
           </div>
         </div>
 
         <div class="case-section case-section--visual">
-          ${project.slug === "puma-birthday-bash"
-            ? `<div class="case-media-overview-head"><h2>Visual Storytelling</h2><span>Desktop &amp; mobile</span></div>`
-            : `<h2>Visual Storytelling</h2>`}
+          <div class="case-media-overview-head">
+            <h2>Visual Storytelling</h2>
+            ${birthdayBashMockup ? "<span>Desktop &amp; mobile</span>" : ""}
+          </div>
           ${birthdayBashMockup}
           ${visualStoryMarkup}
         </div>
 
-        ${caseDetailMarkup}
+        <div class="case-section">
+          <h2>The Result</h2>
+          <div class="case-copy-block case-result-panel">
+            <p>${project.outcome}</p>
+            <ul class="case-metric-line" role="list">${resultMetrics}</ul>
+          </div>
+        </div>
+
+        <div class="case-section">
+          <h2>Credits</h2>
+          <div class="case-copy-block">
+            <p>${project.credits || project.role}</p>
+          </div>
+        </div>
 
         <div class="case-nav">
           <a class="button button--secondary magnetic" href="project.html?slug=${prev.slug}">Previous Project</a>
@@ -537,7 +546,49 @@
     setupForm();
     setupDeviceMockups();
     setupBirthdayBashConfetti();
+    setupCaseCarousels();
     setupCaseMediaPreview();
+  }
+
+  function setupCaseCarousels() {
+    document.querySelectorAll("[data-case-carousel]").forEach((carousel) => {
+      const track = carousel.querySelector("[data-carousel-track]");
+      const slides = Array.from(carousel.querySelectorAll("[data-carousel-slide]"));
+      const dots = carousel.querySelectorAll("[data-carousel-dot]");
+      const previous = carousel.querySelector("[data-carousel-previous]");
+      const next = carousel.querySelector("[data-carousel-next]");
+      let activeSlide = -1;
+
+      const syncControls = () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        if (!Number.isFinite(index) || index === activeSlide) return;
+        activeSlide = index;
+        previous.setAttribute("aria-disabled", String(index === 0));
+        next.setAttribute("aria-disabled", String(index === slides.length - 1));
+        dots.forEach((dot, dotIndex) => {
+          dot.setAttribute("aria-current", String(dotIndex === index));
+        });
+      };
+
+      const goToSlide = (index) => {
+        if (index < 0 || index >= slides.length) return;
+        track.scrollTo({
+          left: slides[index].offsetLeft,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      };
+
+      previous.addEventListener("click", () => goToSlide(activeSlide - 1));
+      next.addEventListener("click", () => goToSlide(activeSlide + 1));
+      dots.forEach((dot, index) => dot.addEventListener("click", () => goToSlide(index)));
+      carousel.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        goToSlide(activeSlide + (event.key === "ArrowLeft" ? -1 : 1));
+      });
+      track.addEventListener("scroll", syncControls, { passive: true });
+      syncControls();
+    });
   }
 
   function setupCaseMediaPreview() {

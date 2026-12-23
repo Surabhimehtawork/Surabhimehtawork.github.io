@@ -108,9 +108,7 @@ window.siteData = {
           images: [
             { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_01.jpg", alt: "Mobile landing page introduction and Propah Lady campaign statement", width: 1536, height: 601 },
             { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_02.jpg", alt: "Mobile landing page campaign film artwork", width: 1536, height: 865 },
-            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-03-04.png", alt: "Joined mobile landing page artwork featuring the collections and campaign portraits", width: 1536, height: 3867 },
-            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_05.jpg", alt: "Chat Propah-ly mobile callout", width: 1536, height: 351 },
-            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_06.jpg", alt: "Download Propah artworks mobile callout", width: 1536, height: 477 }
+            { src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-03-04.png", alt: "Joined mobile landing page artwork featuring the collections and campaign portraits", width: 1536, height: 3867 }
           ]
         },
         {
@@ -123,9 +121,6 @@ window.siteData = {
             { src: "assets/propah-lady/digital-assets/Rev.Propah-lady-emailer_18-10-19.jpg", alt: "Propah Lady email featuring the running, training and sportstyle collections", width: 1280, height: 2313 }
           ]
         },
-        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_07.jpg", alt: "Trending Now artwork with a blue illustrated Propah Lady portrait", width: 480, height: 320 },
-        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_08.jpg", alt: "Trending Now artwork with a seated figure in an illustrated collage", width: 480, height: 320 },
-        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now-_09.jpg", alt: "Trending Now artwork with a skateboarder illustrated against black", width: 480, height: 320 },
         { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_01.jpg", alt: "Propah Lady campaign portrait of Anjali Lama", width: 1080, height: 1080 },
         { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_02.jpg", alt: "Propah Lady campaign portrait of Sara Ali Khan", width: 1080, height: 1080 },
         { type: "image", group: "digital", src: "assets/propah-lady/digital-assets/ASSET_03.jpg", alt: "Propah Lady campaign portrait of Mary Kom", width: 1080, height: 1080 },
@@ -133,18 +128,45 @@ window.siteData = {
         { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_01.jpg", alt: "To Run canvas ad for the Propah Lady running collection", width: 1080, height: 1080 },
         { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_02.jpg", alt: "To Train canvas ad for the Propah Lady training collection", width: 1080, height: 1080 },
         { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Canvas-ad_looks_2_03.jpg", alt: "To Chill canvas ad for the Propah Lady sportstyle collection", width: 1080, height: 1080 },
+        { type: "image", group: "digital", layout: "section-header", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_05.jpg", alt: "Chat Propah-ly", width: 1536, height: 351 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_01_.gif", alt: "Animated I'm a Propah Lady illustrated sticker", width: 410, height: 310 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_02_.gif", alt: "Animated Sit Propah-ly campaign lettering", width: 351, height: 310 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_03_.gif", alt: "Animated makeup compact sticker", width: 236, height: 310 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_04_.gif", alt: "Animated burger sticker from the Propah Lady campaign", width: 368, height: 583 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_05_.gif", alt: "Propah Lady animated campaign sticker", width: 410, height: 254 },
         { type: "image", group: "digital", layout: "animation", fit: "contain", src: "assets/propah-lady/digital-assets/Propah-lady_06_.gif", alt: "Animated Who's a Propah Lady? dialog box", width: 602, height: 254 },
+        { type: "image", group: "digital", layout: "section-header", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-F2_Mobile-_06.jpg", alt: "Download Propah artworks", width: 1536, height: 477 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_07.jpg", alt: "Trending Now artwork with a blue illustrated Propah Lady portrait", width: 480, height: 320 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now_08.jpg", alt: "Trending Now artwork with a seated figure in an illustrated collage", width: 480, height: 320 },
+        { type: "image", group: "digital", layout: "third", src: "assets/propah-lady/digital-assets/Propah-Lady-Website_version-mobile-trending now-_09.jpg", alt: "Trending Now artwork with a skateboarder illustrated against black", width: 480, height: 320 },
         { type: "image", group: "in-store", layout: "store-overview", src: "assets/propah-lady/store/9068974_store_images_0.webp", alt: "Wide view of the Puma store with Propah Lady campaign pillars and displays", width: 800, height: 600 },
         { type: "image", group: "in-store", layout: "store-display", src: "assets/propah-lady/store/9068974_store_images_54.webp", alt: "Propah Lady merchandise display with campaign artwork and a QR sign", width: 800, height: 1067 },
         { type: "image", group: "in-store", src: "assets/propah-lady/store/9068974_store_images_10.webp", alt: "Propah Lady fitting room with framed Rules of Etiquette campaign posters", width: 800, height: 1067 },
         { type: "image", group: "in-store", src: "assets/propah-lady/store/9068974_store_images_14.webp", alt: "Close-up of the framed Sit Propah-ly and Workout Propah-ly posters", width: 800, height: 1067 },
         { type: "image", group: "in-store", src: "assets/propah-lady/store/A4_QR-Store_Propah-Lady-.jpg", alt: "In-store Propah Lady poster with QR codes for campaign looks", width: 2480, height: 3508 },
         { type: "image", group: "in-store", src: "assets/propah-lady/store/Poster_Propah-Lady-Store-Event_Exclusive_.jpg", alt: "Get Your Propah On in-store event poster", width: 2480, height: 3508 }
+      ],
+      campaignFilm: {
+        videoId: "xoVhnuCzHdA",
+        title: "PUMA Propah Lady campaign film",
+        heading: "Campaign Film in Partnership with Digitas"
+      },
+      press: [
+        {
+          publication: "Tweak India",
+          title: "Finally, a viral video NOT telling us how to be 'ideal women'",
+          url: "https://tweakindia.com/living/style/puma-video-propah-lady-campaign/"
+        },
+        {
+          publication: "The News Minute",
+          title: "The PROPAH ladies: Meet women who break your stereotypes with their everyday badassery",
+          url: "https://www.thenewsminute.com/archive/propah-ladies-meet-women-who-break-your-stereotypes-their-everyday-badassery-111077"
+        },
+        {
+          publication: "ET BrandEquity",
+          title: "Celebrating womanhood: Puma launches Propah Lady campaign",
+          url: "https://brandequity.economictimes.indiatimes.com/news/marketing/celebrating-womanhood-puma-launches-propah-lady-campaign/71600468"
+        }
       ],
       challenge: "The campaign needed to feel loud, culturally current, and digitally adaptable while still holding one clear feminist point of view across ecommerce and physical retail surfaces.",
       process: "I translated the campaign narrative into web banners, mobile adaptations, and retail creatives, focusing on hierarchy, readability, and attitude so the message stayed sharp across every format.",

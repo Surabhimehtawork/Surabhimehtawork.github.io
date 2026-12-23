@@ -449,6 +449,8 @@
       return `<li class="case-metric">${value ? `<strong>${value}</strong>` : ""}<span>${label}</span></li>`;
     }).join("");
 
+    const campaignFilm = project.campaignFilm;
+
     root.innerHTML = `
       <section class="section case-study${project.slug === "puma-rcb-jersey-launch" ? " case-study--puma-rcb-jersey-launch" : ""}">
         <div class="case-hero">
@@ -476,6 +478,40 @@
           ${birthdayBashMockup}
           ${visualStoryMarkup}
         </div>
+
+        ${campaignFilm ? `
+          <section class="case-section case-campaign-film" aria-labelledby="case-campaign-film-title">
+            <h2 id="case-campaign-film-title">${escapeAttribute(campaignFilm.heading)}</h2>
+            <figure class="case-video-embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(campaignFilm.videoId)}"
+                title="${escapeAttribute(campaignFilm.title)}"
+                width="560" height="315"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+              <figcaption><a class="text-link" href="https://www.youtube.com/watch?v=${encodeURIComponent(campaignFilm.videoId)}">Watch on YouTube</a></figcaption>
+            </figure>
+          </section>
+        ` : ""}
+
+        ${project.press?.length ? `
+          <section class="case-section case-press" aria-labelledby="case-press-title">
+            <h2 id="case-press-title">In the News</h2>
+            <ul class="case-press__list" role="list">
+              ${project.press.map(({ publication, title, url }) => `
+                <li>
+                  <a class="case-press__link" href="${escapeAttribute(url)}">
+                    <span class="eyebrow">${escapeAttribute(publication)}</span>
+                    <span class="case-press__title">${escapeAttribute(title)}</span>
+                  </a>
+                </li>
+              `).join("")}
+            </ul>
+          </section>
+        ` : ""}
 
         <div class="case-section">
           <h2>The Result</h2>

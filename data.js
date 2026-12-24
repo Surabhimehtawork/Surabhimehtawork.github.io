@@ -347,10 +347,10 @@ window.siteData = {
       timeline: "Same-day turnaround",
       shortDescription: "On-set direction and same-day banner design for the 2023 jersey launch across ecommerce, app, and social.",
       fullDescription: "For the 2023 Puma x RCB jersey launch, the work moved from live shoot support to approved launch creative within hours. The project combined on-set decision-making with rapid banner design so the final assets could go live across ecommerce, app, and social while the moment was still hot.",
-      coverImage: "assets/rcb/Untitled-3Artboard 1.jpg",
-      heroImage: "assets/rcb/rcb-post-23-tw.jpg",
+      coverImage: "assets/rcb/RCB-23-Push-notification.jpg",
+      heroImage: "assets/rcb/RCB-23-Push-notification.jpg",
       gallery: [
-        { type: "image", src: "assets/rcb/rcb-post-23-tw.jpg", alt: "Puma and Royal Challengers Bangalore official team kit partner launch banner", layout: "wide", fit: "cover" },
+        { type: "image", src: "assets/rcb/SS23-RCB-desktop-v2.jpg", alt: "Desktop Get Your Game On banner for the 2023 Puma x RCB jersey launch", layout: "wide", width: 2880, height: 1040 },
         {
           type: "carousel",
           label: "Puma x RCB jersey launch social post",
@@ -359,7 +359,8 @@ window.siteData = {
             { src: "assets/rcb/rcb-carousel-post_02.jpg", alt: "Right half of the campaign artwork, continuing the lineup with two RCB players" }
           ]
         },
-        { type: "image", src: "assets/rcb/Untitled-3Artboard 1.jpg", alt: "Square Puma and RCB official team kit partner launch artwork", layout: "square", fit: "cover" }
+        { type: "image", src: "assets/rcb/RCB-mobile-2023-header.jpg", alt: "Mobile Get Your Game On header for the 2023 Puma x RCB jersey launch", layout: "square", width: 1536, height: 1540 },
+        { type: "image", src: "assets/rcb/Untitled-3Artboard 1.jpg", alt: "Square Puma and RCB official team kit partner launch artwork", layout: "square", width: 1536, height: 1536 }
       ],
       challenge: "The launch demanded speed without sacrificing clarity. Creative decisions needed to happen on set and continue straight through post-production so the banners could be delivered the same day.",
       process: "I supported the shoot with a clear understanding of the final banner needs, then moved directly into layout, cropping, hierarchy, and approval-ready outputs. The design system had to stay sharp under time pressure while still feeling premium and launch-worthy.",

@@ -1364,22 +1364,25 @@ button {
 
 .case-study--puma-rcb-jersey-launch .case-media-board {
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: clamp(0.65rem, 1.5vw, 1rem);
 }
 
-.case-study--puma-rcb-jersey-launch .case-board-item--1,
-.case-study--puma-rcb-jersey-launch .case-board-item--3 {
+.case-study--puma-rcb-jersey-launch .case-board-item--layout-wide {
   grid-column: 1 / -1;
+  aspect-ratio: auto;
 }
 
-.case-study--puma-rcb-jersey-launch .case-board-item--1 {
-  aspect-ratio: 8 / 5;
-}
-
-.case-study--puma-rcb-jersey-launch .case-board-item--3 {
+.case-study--puma-rcb-jersey-launch .case-board-item--layout-square {
+  grid-column: 1 / -1;
   width: min(580px, 100%);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: auto;
   justify-self: center;
+}
+
+.case-study--puma-rcb-jersey-launch .case-board-item__media .case-media-preview-trigger,
+.case-study--puma-rcb-jersey-launch .case-board-item__media img {
+  height: auto;
 }
 
 .case-board-item--carousel {
